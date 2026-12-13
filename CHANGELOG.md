@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-13
+
+Components stored as `<dir>/index.html` work end to end, and Insights flags the ones Cotton never renders.
+
+### Added
+
+- A "Competing" card in Insights lists components that exist both as `<dir>.html` and `<dir>/index.html`. Cotton renders the sibling file, so the index file is dead code. Each entry links to the component and its tooltip names the file used and the one ignored. Translated into Spanish, Basque and French.
+
+### Changed
+
+- The Cotton config card in Insights shows its verdict first and keeps the settings compact below it.
+
+### Fixed
+
+- Components stored as `<dir>/index.html` no longer return 404. The sidebar listed them, but the detail, raw, preview, props, thumbnail and compare views only looked for `<dir>.html`. They now fall back to `<dir>/index.html` in Cotton's order, so the sibling file wins when both exist ([#19](https://github.com/velezanthony/django-cotton-gallery/issues/19)).
+- The red, orange and green status borders of the Insights cards stay visible in dark mode.
+
+### Removed
+
+- The `docs` extra. The documentation site moved from MkDocs to Astro and is built with Node, so `pip install django-cotton-gallery[docs]` no longer installs anything.
+
 ## [1.0.1] - 2026-10-08
 
 Three fixes to the slot editor's autocomplete. No API change.
@@ -124,6 +145,8 @@ Initial public release.
 - **Folder layout flexibility** explained: components without a category folder, `<dir>/index.html` as the entry, and how naming maps to URL/tag.
 - **Full audit + reorganization + screenshot regeneration** of public docs.
 
+[1.1.0]: https://github.com/velezanthony/django-cotton-gallery/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/velezanthony/django-cotton-gallery/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/velezanthony/django-cotton-gallery/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/velezanthony/django-cotton-gallery/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/velezanthony/django-cotton-gallery/releases/tag/v0.1.0
